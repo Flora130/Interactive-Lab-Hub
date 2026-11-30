@@ -3,7 +3,12 @@ Collaborative Pixel Grid Server
 Fullscreen real-time pixel grid for up to 100 Raspberry Pis
 Based on Tinkerbelle architecture with WebSocket live updates
 """
-
+try:
+    import eventlet
+    eventlet.monkey_patch()
+    ASYNC_MODE = 'eventlet'
+except ImportError:
+    ASYNC_MODE = 'threading'
 from flask import Flask, render_template, request
 from flask_socketio import SocketIO, emit
 import json
@@ -15,13 +20,11 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = 'pixel-grid-2025'
 
 # Try eventlet first, fall back to threading if not available
-try:
-    import eventlet
-    eventlet.monkey_patch()
-    socketio = SocketIO(app, cors_allowed_origins="*", async_mode='eventlet')
-except ImportError:
-    socketio = SocketIO(app, cors_allowed_origins="*", async_mode='threading')
-
+socketio = SocketIO(
+    app,
+    cors_allowed_origins="*",
+    async_mode=ASYNC_MODE
+)
 # Store pixel data: {mac_address: {'color': [r,g,b], 'position': int, 'last_update': datetime}}
 pixels = OrderedDict()
 
@@ -75,7 +78,7 @@ def handle_color_update(data):
         g = max(0, min(255, g))
         b = max(0, min(255, b))
         
-        # Check if new pixel
+        # Check if 
         is_new = mac not in pixels
         
         if is_new:
@@ -86,7 +89,7 @@ def handle_color_update(data):
                 'position': position,
                 'last_update': datetime.now()
             }
-            print(f'✓ New pixel: {mac[:17]} at position {position}')
+            print(f'[OK] New pixel: {mac[:17]} at position {position}')
         else:
             # Update existing pixel
             pixels[mac]['color'] = [r, g, b]

@@ -1,0 +1,19 @@
+11:40:51 1 person(s) at center/close
+11:40:58 1 person(s) at center/far
+11:40:58 1 person(s) at center/close
+11:40:59 nobody
+11:41:03 1 person(s) at center/close
+11:41:04 nobody
+11:41:12 1 person(s) at center/close
+11:41:13 nobody
+11:41:18 1 person(s) at center/close
+11:41:19 nobody
+11:41:20 1 person(s) at center/close
+11:41:21 nobody
+11:41:32 1 person(s) at center/close
+11:41:40 nobody
+11:41:42 1 person(s) at center/close
+11:41:45 nobody
+11:41:47 1 person(s) at left/far
+11:41:48 nobody
+11:41:48 1 person(s) at left/far
