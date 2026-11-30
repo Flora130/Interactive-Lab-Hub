@@ -30,6 +30,7 @@ try:
     pca = PCA9685(i2c, address=0x40)
     pca.frequency = 1000
     occupied_led = pca.channels[args.occupied_channel]
+
     leds.append(occupied_led)
     empty_led = None
     if args.empty_channel is not None:
