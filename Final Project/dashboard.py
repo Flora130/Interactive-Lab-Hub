@@ -53,7 +53,7 @@ def main():
                 r = data['rooms'][name]
                 state = r['state']
                 level = float(r['brightness'])
-                if state not in ('OFFLINE','EMPTY','OCCUPIED','HOLD','FADING') or not 0 <= level <= 100:
+                if state not in ('OFFLINE','EMPTY','OCCUPIED','STANDING','RESTING','UNKNOWN','HOLD','FADING') or not 0 <= level <= 100:
                     return
                 rooms[name] = {'state': state, 'brightness': level, 'channel': channel}
             with lock:
