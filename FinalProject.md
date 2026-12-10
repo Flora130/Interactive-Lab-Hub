@@ -1,94 +1,258 @@
-# Final Project
+# Living Pagoda: An Ambient Home Awareness Lamp
 
-Using the tools and techniques you learned in this class, design, prototype and test an interactive device.
+**Developing and Designing Interactive Devices | Fall 2026**
 
-## Schedule
+## 1. Project Plan
 
-**November 9** — Develop your final project concept in class. This is a great time to talk to Albert and Zekun about your ideas. **Everyone** must submit a concept by the evening of November 9\. (If you have a team, fine, but everyone should do their take on the concept. Everyone has to submit something. Turn it in at the end of class.)
+### 1.1 Team Members and Work Distribution
 
-**November 11** — Theme groups (suggested by AI from submitted concepts) will be announced in class. Teams form in class on this day. If you have a team, you can work with your team. If you do not have a team, you can pitch your idea to other people who are also looking for team members. You may team with anyone you want, but every individual must develop a concept — having several strong ideas to choose from increases the likelihood of something novel in the final.
+- **Flora Zhang (zz979):** Raspberry Pi interaction programming, computer vision, communication between devices, and interaction optimization.
+- **Yan Shen (ys2473):** Hardware configuration, exterior design, physical structure, and fabrication.
 
-**November 16** — Working session  
-**November 18** —Working session
+Both team members collaborated on system integration, prototype testing, final demonstration, and documentation.
 
-**Week of December 1** — Functional check-off. Teams sign up for appointments with the teaching team to demonstrate that the core technical functionality of their project is working.
+### 1.2 Big Idea
 
-**December 7** — Final presentations in class. Plan to arrive early to set up — class time should be for everyone to try out each other's projects.
+Living Pagoda is an ambient home awareness lamp inspired by traditional Chinese pagodas. Each floor of the tower represents a different room in a home, such as a study, bedroom, or bathroom.
 
-**December 14** — Write-up and documentation due.
+The idea originated from a personal experience: when someone is studying behind a closed door, family members may not know whether they are home or available to be interrupted.
 
-## Objective
+The lamp uses different lighting patterns to communicate room occupancy and activity. Our goal is to create a subtle, non-intrusive way for family members to understand each other's presence and activity without constantly checking or interrupting them.
 
-The goal of this final project is for you to have a functioning and well-designed interactive device of your own design.
+In our final prototype, we use two simulated rooms to demonstrate three different interaction states:
 
-## Description
+- **Standing:** The corresponding LED remains steadily illuminated.
+- **Resting:** The corresponding LED produces a slow breathing effect.
+- **Empty:** The corresponding LED gradually fades out.
 
-Your project is to design and build an interactive device to suit a specific application of your choosing, and ***test the interaction with people*****.**
+<img width="764" height="345" alt="dengguangjiaohu" src="https://github.com/user-attachments/assets/e2e47f91-1dba-416c-9ecd-bc5679a60c5c" />
 
-## Deliverables
+Each room is monitored independently, allowing multiple room states to be communicated simultaneously.
 
-1. **Concept** (due Nov 9): Big idea, timeline, parts needed, fall-back plan.  
-     
-2. **Functioning project**: The finished project should be a device, system, interface, etc. that people can interact with.  
-     
-3. **Documentation of design process**  
-     
-4. **Archive of all code, design patterns, etc.** used in the final design. (As with labs, the standard should be that the documentation would allow you to recreate your project if you woke up with amnesia.)  
-     
-5. **Video** demonstrating your testing your product with people.  
-     
-6. **Reflections on process** (What have you learned or wish you knew at the start?)  
-     
-7. **Group work distribution questionnaire**
+### 1.3 Project Timeline
 
-## What We Mean by "Functional"
+| Date | Planned Tasks |
+| --- | --- |
+| Nov 11–15 | Finalize the concept, interaction design, hardware requirements, and initial sketches. |
+| Nov 16–20 | Collect hardware components and conduct initial functional tests. |
+| Nov 21–30 | Integrate multiple sensing devices, implement room-specific lighting, and develop the physical structure. |
+| Week of Dec 1 | Functional check-off: demonstrate the core interaction between room detection and lighting responses. |
+| Dec 2–6 | Complete physical assembly, refine interactions, and prepare the final demonstration. |
+| Dec 7 | Final presentation and interactive demonstration. |
+| Dec 8–14 | Complete documentation, code archive, testing results, demonstration video, and reflections. |
 
-The functional check-off is not a final presentation. We want to see that the core technical problem is solved — the hard part that everything else depends on. Design can still be rough, content can be placeholder, and the enclosure can be tape and cardboard. What we need to see is that the main technical loop closes.
+### 1.4 Parts and Materials
 
-Ask yourself: *what is the one thing that has to work for this project to be possible at all?* That's what we're checking. For example:
+Our initial plan considered PIR motion sensors and addressable RGB LEDs. During development, we switched to USB cameras and independently controlled LEDs to support both presence and posture recognition.
 
-- A device controlled by EEG signals → the headset reliably reads a signal and the arm moves in response  
-- A device that plays content triggered by a physical action → the trigger is detected and the right content plays  
-- A device that shows real-time data → the data is fetched, parsed, and displayed correctly  
-- A device that responds to a sensor → the sensor reading drives the output in the intended way
+| Component | Quantity | Purpose |
+| --- | --- | --- |
+| Raspberry Pi 5 | 2 | Independent room monitoring and system control |
+| USB Webcam | 2 | Detect presence and posture |
+| SparkFun Pi Servo pHAT (PCA9685) | 1 | Control LED brightness |
+| Red LED | 1 | Represent Room A |
+| Green LED | 1 | Represent Room B |
+| Jumper Wires | As needed | Hardware connections |
+| Power Supply | 2 | Power the Raspberry Pis |
+| PLA Filament | As needed | Physical prototype fabrication |
+| 3D-Printed Room Models | 2 rooms | Simulate different household spaces |
+| 3D-Printed Figurines | — | Simulate human presence and posture |
 
-If your core loop is working, we can help you sort out the rest. If it isn't working yet, we need to know that too — that's the whole point of doing this before the final week.
+### 1.5 Fall-back Plan
 
-## Change of Design
+Our original fall-back plan included three possible adjustments:
 
-It is fine to change your project goals, but please resubmit the concept plan for the new design when you do that.
+1. If monitoring multiple rooms becomes too complicated, reduce the prototype to two simulated rooms with independent lighting responses.
+2. If automatic activity recognition is unreliable, use simple presence detection and allow users to manually switch between activity states.
+3. If the original pagoda-shaped enclosure cannot be completed on time, use a simplified physical structure while preserving the core lighting interaction.
 
-**Final Project Rubric**
+### 1.6 Changes to the Original Plan
 
-| Component | % | Rubric |
-| :---- | :---- | :---- |
-| Planning: Performed work in advance to ensure project success | 10% | 0: missing<br>
-1: present |
-| Project selection: topic, motivation, and user experience outlined | 10% | 0: missing<br>1: present<br>2: thorough |
-| Exploration of ideas: Initial conceptual sketches/notes (No AI assistance) | 10% | 0: missing/lack of original work<br>1: present<br>2: copious, thorough |
-| Documentation of idea development: sketches, photos, videos showing advancement of ideas, can be breadth or depth | 10% | 0: missing<br>1: present<br>2:  thorough |
-| Functional Interaction: Demonstrate or document that system capable of interaction with users either through autonomous or wizarded mechanisms (must include human participants) | 10% | 0: missing/lack of original work<br>1: present<br>2:  thorough |
-| Evidence of technical development: Code, files, schematics needed for functional interaction linked on **your** GitHub | 10% | 0: missing<br>1: present<br>2:  thorough |
-| Evidence of iteration: revision of code, update of design, reflection on direction following functional or interactive test  | 10% | 0: missing<br>1: present<br>2:  compelling |
-| Test with Users: Plan, execution and documentation of iterative test of design and system with non-simulated human users | 20% | 0: missing<br>1: present<br>2:  thorough |
-| Communication/Documentation of Final Design: Text, video, and photo of project illustrating system capability and documenting plans and process (such that another person can replicate) | 10% | 0: missing/lack of original work<br>1: present<br>2:  thorough |
+During development, we reduced the scope from monitoring multiple full-sized rooms to a controlled tabletop environment with two miniature rooms and figurines.
 
- 
+This adjustment made the system easier to demonstrate and test within the classroom setting while preserving the original interaction concept. We retained independent room monitoring and successfully implemented automatic lighting responses for standing, resting, and empty states.
 
-## Teams
+Although the physical prototype evolved from our original concept, the essential experience remained the same: activity in a room produces a corresponding lighting response, allowing users to understand household presence through ambient visual feedback.
+## 2. Functioning Project
 
-You can and are not required to work in teams. Be clear in documentation who contributed what. The total project contributions should reflect the number of people on the project.
+### 2.1 Final Prototype
 
-## Examples of Strong Projects from Fall 2025
+The final prototype of Living Pagoda consists of two main physical components: a miniature home environment and a two-story pagoda-shaped ambient lamp.
 
-[**Digital Fortune Cookie**](https://github.com/siruiii/Interactive-Lab-Hub/tree/Fall2025/Final%20Project) (Sirui Wang) — Interactive fortune cookie that generates context-aware fortunes through physical interaction. ([video 1](https://www.youtube.com/shorts/n1d6INIUhoI), [video 2](https://youtube.com/shorts/EoMCtYKqthA))
+The miniature home contains two separate rooms:
 
-[**FridgeMind**](https://github.com/D-Tony2020/Interactive-Lab-Hub/blob/Fall2025/Final/) (Haotian Xu) — Smart fridge assistant that tracks contents and reduces food waste through an interactive display and reminders. ([video](https://youtube.com/shorts/d3GhI3BP0K0))
+- **Room A — Living Room:** A miniature table represents a shared living space.
+- **Room B — Bedroom:** A miniature bed represents a private resting space.
 
-[**NYC Skyline Jukebox**](https://github.com/nopharshalom/Interactive-Lab-Hub/blob/Fall2025/FinalProject/README.md) (Nophar Shalom, Kyle Li, Angela Bi) — Scan a QR code to play a song while its album cover is projected onto a NYC skyline silhouette backdrop. ([video 1](https://drive.google.com/file/d/1paV4NpYWIWsTyBRG5n4qti43AxIXps6V/view), [video 2](https://drive.google.com/file/d/1jKgiAGw1eiiBCnUjCLtnjzUOQv13hL-a/view?usp=drive_link))
+Both rooms contain 3D-printed gold-colored figurines that represent household members. Two USB cameras independently monitor the rooms and detect the presence and posture of the figurines.
 
-[**Brain-Controlled Robot Arm**](https://github.com/Bxvu/CS-5424---Final-Project) (Benthan Vu) — EEG/BCI headset controls a physical robot arm via interpreted brainwave signals. ([video 1](https://youtu.be/bEdHWzW3KOQ), [video 2](https://youtu.be/nCsQuOMSU3k), [video 3](https://www.youtube.com/watch?v=iJYPonsWY54))
+The pagoda-shaped lamp serves as a separate visual interface. Each floor corresponds to one of the two rooms, allowing users to understand room activity without directly observing the rooms.
 
-[**RailReady**](https://github.com/KarlVM12/Interactive-Lab-Hub/tree/Fall2025/FinalProject) (Karl Muller) — Helps commuters prepare for their transit journey with real-time status, reminders, and departure alerts. ([video](https://drive.google.com/file/d/1BOdsJX5ugSePaEptHgJ0PKAaXFxyf3lU/view?usp=sharing))
 
-[Here is a list of good final projects from previous classes.](https://github.com/FAR-Lab/Developing-and-Designing-Interactive-Devices/wiki/Previous-Final-Projects)
+
+### 2.2 User Interaction
+
+During the final presentation, we introduced the concept and explained the meanings of the different lighting patterns. Users were then invited to interact with the prototype by placing, removing, and repositioning the figurines themselves.
+
+The system automatically responds to three different states:
+
+| Figurine State | Lighting Response | Meaning |
+| --- | --- | --- |
+| Standing | Steady illumination | Someone is present and active in the room. |
+| Lying down | Slow breathing light | Someone is present and resting. |
+| Empty room | Gradually fades to off | The room is unoccupied. |
+
+Users can change the states of both rooms independently and observe the corresponding lighting responses in real time.
+
+The interaction requires no buttons, touchscreen, or manual state selection. Instead, physical actions are directly translated into ambient visual feedback.
+
+### 2.3 Functional Features
+
+The final prototype successfully implements the following features:
+
+- Independent monitoring of two simulated rooms.
+- Automatic presence and posture recognition.
+- Wireless communication between two Raspberry Pis.
+- Independent lighting control for each floor of the pagoda.
+- Smooth breathing and fading lighting effects.
+- Physical interaction through movable miniature figurines.
+
+### 2.4 Current Limitations
+
+The detection system remains sensitive to environmental lighting and camera positioning. During the final presentation, we restarted the detection programs before each demonstration to maintain a consistent starting state.
+
+Although the prototype demonstrates the intended interaction successfully, further improvements in detection robustness would be necessary before deploying the system in a real household environment.
+
+## 3. Documentation of Design Process
+
+### 3.1 Initial Ideation
+
+Our initial design was inspired by traditional Chinese pagodas and the need for non-intrusive communication between family members.
+
+We explored how different floors of a pagoda could represent individual rooms and how lighting patterns could communicate room occupancy and activity without requiring a screen or direct communication.
+
+Our initial sketches illustrate several interaction scenarios, including empty rooms, individual room occupancy, simultaneous occupancy, and resting states.
+
+![Initial Interaction Sketch](images/sketch.png)
+
+*Figure 3. Initial hand-drawn sketches exploring the relationship between room activity and pagoda lighting responses.*
+
+These sketches helped us establish three core interaction principles:
+
+- Each room should be monitored independently.
+- Lighting should communicate both presence and activity.
+- The interaction should require minimal effort from users.
+
+### 3.2 Physical Design and Fabrication
+
+We designed and 3D-printed a two-story pagoda as the main output device. Each floor contains an independently controlled LED that represents one of the two monitored rooms.
+
+We printed the window panels using translucent white filament to allow light to pass through the structure and create a softer visual effect.
+
+To demonstrate the system within a controlled classroom environment, we also designed and printed a miniature home containing a living room and a bedroom. A miniature table and bed were added to distinguish the two spaces.
+
+The colors of the miniature environment were intentionally selected to support computer vision:
+
+- Black walls provide a relatively uniform background.
+- Gold-colored figurines create strong visual contrast with the background.
+- Separate rooms help reduce interference between the two cameras.
+
+We also designed and printed camera enclosures to integrate the sensing devices into the physical prototype.
+
+![Physical Design and Fabrication](images/fabrication.jpg)
+
+*Figure 4. Physical components developed through 3D modeling and printing.*
+
+### 3.3 Evolution of Detection Methods
+
+We explored two main computer vision approaches during development: YOLO-based object detection and HSV color segmentation.
+
+#### YOLO-Based Detection
+
+Our initial implementation used a YOLO model with NCNN inference on the Raspberry Pi to detect human presence.
+
+This approach allowed us to establish the basic interaction loop between camera input and LED output. However, the model was designed primarily for detecting people rather than miniature figurines. We also observed relatively high CPU usage and less responsive interactions during testing.
+
+#### HSV Color Segmentation
+
+After introducing gold-colored figurines into the miniature environment, we experimented with HSV color segmentation as a lightweight alternative.
+
+The system identifies gold-colored regions, extracts their contours, and estimates the orientation of the largest detected object to distinguish standing and resting states.
+
+| Aspect | YOLO | HSV Color Segmentation |
+| --- | --- | --- |
+| Detection method | Object recognition | Color and contour recognition |
+| Computational cost | Higher | Lower |
+| Responsiveness | Relatively slower during testing | More responsive |
+| Sensitivity to lighting | Less directly dependent on color | More sensitive to lighting conditions |
+| Suitability for our miniature environment | Inconsistent figurine detection | Better suited to the selected colors |
+
+We selected HSV for the final demonstration because it provided more responsive interaction in our tabletop environment. However, its sensitivity to environmental lighting remained a limitation.
+
+### 3.4 Distributed System Development
+
+To simulate independent monitoring of different rooms, we developed a distributed system using two Raspberry Pis.
+
+The master Raspberry Pi processes Camera A and controls both LEDs, while the second Raspberry Pi processes Camera B and communicates its detection results through MQTT.
+
+During development, we encountered authentication problems when connecting to the shared MQTT broker. To resolve this issue, we configured our own Mosquitto broker on the master Raspberry Pi.
+
+We also developed a web-based dashboard that displayed room states and LED brightness in real time. The dashboard was particularly useful during the functional check-off because it allowed us to monitor the system's behavior and verify communication between the two devices.
+
+![Functional Check-off Dashboard](images/dashboard.png)
+
+*Figure 5. Web dashboard developed for functional testing and system monitoring.*
+
+The dashboard was not used during the final presentation, as we wanted the physical pagoda to serve as the primary interaction interface.
+
+### 3.5 Interaction and Stability Improvements
+
+Throughout development, we repeatedly tested and refined the relationship between detection results and lighting responses.
+
+#### Lighting Behavior
+
+Our initial implementation only supported basic presence detection. We later introduced posture recognition and three lighting behaviors:
+
+- Steady illumination for standing.
+- Slow breathing illumination for resting.
+- Gradual fading when a room becomes empty.
+
+The gradual fading effect prevents abrupt lighting changes and supports a calmer ambient interaction.
+
+#### Independent Camera Testing
+
+During integration, we observed that activity in one room could sometimes appear to affect the lighting response of the other room.
+
+To investigate this issue, we tested each camera separately before running both cameras simultaneously. We also examined detection logs and MQTT communication to distinguish detection errors from communication problems.
+
+The system was designed with independent room states and LED channels to prevent direct interference between the two rooms.
+
+#### State Confirmation
+
+Another issue was occasional lighting flicker caused by unstable detection results. For example, an empty room could briefly be recognized as occupied, causing its LED to turn on again.
+
+We first experimented with treating uncertain detection results as empty states. However, this could also interrupt valid interactions.
+
+We then introduced a consecutive-state confirmation mechanism. A new state must be detected three consecutive times before the confirmed state changes.
+
+| Detection Sequence | Lighting Behavior |
+| --- | --- |
+| STANDING → EMPTY → STANDING | Remains steadily illuminated |
+| STANDING → EMPTY → EMPTY → EMPTY | Begins the fading process |
+| EMPTY → STANDING → EMPTY | Remains off |
+| EMPTY → STANDING → STANDING → STANDING | Turns on |
+| UNKNOWN | Preserves the previously confirmed state |
+
+This mechanism was introduced to reduce the impact of temporary detection errors while maintaining the intended lighting behavior.
+
+### 3.6 Reflection and Future Improvements
+
+Throughout this project, we learned that successful interactive systems require more than accurate sensor readings. The stability, responsiveness, and consistency of the feedback are equally important to the user experience.
+
+Although HSV color segmentation was more responsive than YOLO in our miniature environment, it remained sensitive to lighting conditions, camera positioning, and temporary recognition errors. During the final presentation, we restarted the detection programs before individual demonstrations to maintain a consistent starting state.
+
+If we were to continue developing Living Pagoda, our main priority would be improving the robustness of the detection model. We would explore more reliable presence and posture recognition methods that can operate under different lighting conditions without requiring frequent manual adjustments.
+
+We would also test the system in real household environments rather than relying exclusively on miniature figurines.
+
+Overall, the project allowed us to explore how computer vision, distributed communication, physical fabrication, and ambient lighting can work together to create a meaningful interactive experience.
