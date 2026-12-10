@@ -133,9 +133,7 @@ We explored how different floors of a pagoda could represent individual rooms an
 
 Our initial sketches illustrate several interaction scenarios, including empty rooms, individual room occupancy, simultaneous occupancy, and resting states.
 
-![Initial Interaction Sketch](images/sketch.png)
-
-*Figure 3. Initial hand-drawn sketches exploring the relationship between room activity and pagoda lighting responses.*
+<img width="300" alt="sketch" src="https://github.com/user-attachments/assets/997f2a03-416e-419a-a93f-513d735f1c93" />
 
 These sketches helped us establish three core interaction principles:
 
@@ -159,9 +157,7 @@ The colors of the miniature environment were intentionally selected to support c
 
 We also designed and printed camera enclosures to integrate the sensing devices into the physical prototype.
 
-![Physical Design and Fabrication](images/fabrication.jpg)
-
-*Figure 4. Physical components developed through 3D modeling and printing.*
+放个图片
 
 ### 3.3 Evolution of Detection Methods
 
@@ -199,9 +195,8 @@ During development, we encountered authentication problems when connecting to th
 
 We also developed a web-based dashboard that displayed room states and LED brightness in real time. The dashboard was particularly useful during the functional check-off because it allowed us to monitor the system's behavior and verify communication between the two devices.
 
-![Functional Check-off Dashboard](images/dashboard.png)
+<img width="220"  alt="dashboard" src="https://github.com/user-attachments/assets/91506b6e-7e31-46a5-947e-6ef345dbfcb4" />
 
-*Figure 5. Web dashboard developed for functional testing and system monitoring.*
 
 The dashboard was not used during the final presentation, as we wanted the physical pagoda to serve as the primary interaction interface.
 
@@ -256,3 +251,270 @@ If we were to continue developing Living Pagoda, our main priority would be impr
 We would also test the system in real household environments rather than relying exclusively on miniature figurines.
 
 Overall, the project allowed us to explore how computer vision, distributed communication, physical fabrication, and ambient lighting can work together to create a meaningful interactive experience.
+
+## 4. Technical Documentation & Code Archive
+
+### 4.1 System Architecture
+
+Living Pagoda uses two Raspberry Pis to independently monitor two simulated rooms. The master Raspberry Pi processes Camera A, receives detection results from the second Raspberry Pi through MQTT, and controls both LEDs in the pagoda.
+
+- **Master Raspberry Pi:** Monitors the living room, hosts the MQTT broker, and controls both LEDs.
+- **Secondary Raspberry Pi:** Monitors the bedroom and publishes detection results to the master Raspberry Pi.
+- **Pagoda Lamp:** Displays room occupancy and activity through independent lighting responses.
+
+The system processes camera images locally and only transmits detection results through MQTT rather than transmitting camera footage.
+
+### 4.2 Hardware Configuration
+
+Both USB cameras are connected directly to their respective Raspberry Pis. The SparkFun Pi Servo pHAT, which uses a PCA9685 PWM controller, is installed on the master Raspberry Pi to control LED brightness.
+
+| Component | Connection | Function |
+| --- | --- | --- |
+| Camera A | Master Pi USB | Living room detection |
+| Camera B | Secondary Pi USB | Bedroom detection |
+| PCA9685 | Master Pi I2C (0x40) | PWM lighting control |
+| Red LED | PCA9685 Channel 15 | Living room lighting |
+| Green LED | PCA9685 Channel 10 | Bedroom lighting |
+
+<img width="400" alt="IMG_0721" src="https://github.com/user-attachments/assets/f20b4bcc-999b-4b7f-83c2-80d444ad464d" />
+
+
+### 4.3 Computer Vision and Interaction Logic
+
+The final prototype uses HSV color segmentation to detect gold-colored figurines against a black background.
+
+The detection process consists of the following steps:
+
+1. Capture an image from the USB camera.
+2. Convert the image from BGR to HSV color space.
+3. Apply color thresholds to isolate the gold-colored regions.
+4. Remove small regions and image noise using morphological operations.
+5. Identify the largest contour and calculate its orientation.
+6. Classify the detected object as standing, resting, empty, or unknown.
+7. Update the corresponding room state and lighting response.
+
+The master Raspberry Pi converts the confirmed room states into PWM brightness values.
+
+Standing produces steady illumination, resting produces a periodic breathing effect, and an empty room triggers a gradual fading effect.
+
+### 4.4 MQTT Communication
+
+We use Mosquitto as the MQTT broker and Paho MQTT for communication between the two Raspberry Pis.
+
+The broker runs locally on the master Raspberry Pi. The secondary Raspberry Pi sends room detection results through the following MQTT topic:
+
+`IDD/livingpagoda/zz979-ys2473/roomB`
+
+During the functional check-off, the master Raspberry Pi also published room states and lighting brightness to the dashboard topic:
+
+`IDD/livingpagoda/zz979-ys2473/dashboard`
+
+The dashboard was used as a development and monitoring tool rather than as part of the final physical interaction.
+
+### 4.5 Code Archive
+
+The following files contain the main software implementations developed throughout the project.
+
+| File | Description |
+| --- | --- |
+| [main1.py](main1.py) | Final master Pi program using HSV detection, MQTT communication, and independent LED control. |
+| [bedroom.py](bedroom.py) | Secondary Pi program for room detection and MQTT publishing. |
+| [main_LED.py](main_LED.py) | Earlier YOLO-based implementation for presence detection. |
+| [main_LED_gold_pose_v2.py](main_LED_gold_pose_v2.py) | Experimental implementation of gold-colored figurine posture recognition. |
+| [dashboard.py](dashboard.py) | Flask server for monitoring room states and LED brightness. |
+| [dashboard.html](dashboard.html) | Web dashboard interface used during the functional check-off. |
+| [test_camera.py](test_camera.py) | Camera functionality testing. |
+| [test_led.py](test_led.py) | Independent LED functionality testing. |
+
+We retained earlier implementations to document our technical exploration and development process.
+
+### 4.6 Software Setup and Execution
+
+#### Required Software and Libraries
+
+- Python 3
+- OpenCV
+- NumPy
+- Paho MQTT
+- Mosquitto MQTT Broker
+- Adafruit Blinka
+- Adafruit CircuitPython PCA9685
+
+Flask is additionally required for the optional web dashboard, while Ultralytics and the NCNN model are required for the earlier YOLO-based implementation.
+
+#### Step 1: Configure the MQTT Broker
+
+Install and configure Mosquitto on the master Raspberry Pi. Enable authenticated connections from both Raspberry Pis and ensure that the two devices are connected to the same accessible network.
+
+Check the broker status:
+
+```
+sudo systemctl status mosquitto
+```
+
+Identify the master Raspberry Pi's current IP address:
+
+```
+hostname -I
+```
+
+#### Step 2: Activate the Python Environment
+
+Activate the Python virtual environment containing the required libraries on both Raspberry Pis.
+
+```
+source ../"Lab 5"/.venv/bin/activate
+```
+
+Configure the MQTT credentials in each terminal:
+
+```
+export MQTT_USER=pagoda
+read -rs -p "MQTT password: " MQTT_PASSWORD
+export MQTT_PASSWORD
+echo
+```
+
+#### Step 3: Run the Master Raspberry Pi
+
+Navigate to the project directory on the master Raspberry Pi and execute:
+
+```
+python main1.py --broker localhost --camera 0
+```
+
+The master Raspberry Pi begins monitoring Room A and waits for detection results from Room B.
+
+#### Step 4: Run the Secondary Raspberry Pi
+
+Navigate to the project directory on the secondary Raspberry Pi and execute:
+
+```
+python bedroom.py --broker <MASTER_PI_IP> --camera 0
+```
+
+Replace `<MASTER_PI_IP>` with the current IP address of the master Raspberry Pi.
+
+Once both programs are running, the system independently detects activity in both rooms and updates the corresponding LEDs.
+
+#### Step 5: Test Individual Components
+
+To test the master Raspberry Pi independently without MQTT communication:
+
+```
+python main1.py --single
+```
+
+The camera and LED testing scripts can also be used to troubleshoot individual hardware components.
+
+#### Optional: Run the Web Dashboard
+
+The dashboard developed for the functional check-off can be launched on the master Raspberry Pi:
+
+```
+python dashboard.py --broker localhost --host 0.0.0.0
+```
+
+The dashboard can be accessed from a browser on the same network:
+
+```
+http://<MASTER_PI_IP>:5001
+```
+
+### 4.7 3D Design and Fabrication Files
+
+All major physical components were fabricated using 3D printing. We used Bambu Studio to prepare the models for printing.
+
+The physical components include:
+
+- Two-story pagoda enclosure
+- Translucent white window panels
+- Miniature room enclosure
+- Gold-colored figurines
+- Miniature table
+- Miniature bed
+- Camera enclosures
+
+The fabrication files will be archived alongside the software implementation to support future reproduction and modification of the prototype.
+
+### 4.8 Reproduction Notes
+
+The current prototype relies on color-based detection. For reliable operation, the cameras should face the miniature rooms directly, with minimal background interference and consistent environmental lighting.
+
+Camera positioning, figurine color, and lighting conditions can affect detection accuracy. The HSV thresholds, minimum contour area, and detection region can be adjusted through command-line arguments to accommodate different environments.
+
+A more robust detection model would be necessary for deployment in a full-sized household environment.
+
+## 5. User Testing & Video Demonstration
+
+### 5.1 Testing Goals
+
+The purpose of our user testing was to evaluate both the technical performance of Living Pagoda and the overall interaction experience.
+
+We focused on the following questions:
+
+- Can users understand the relationship between room activity and lighting patterns?
+- Can users independently interact with the two simulated rooms?
+- Is the lighting response sufficiently responsive and consistent?
+- How well does the detection system perform under different environmental conditions?
+
+### 5.2 Participants and Testing Stages
+
+We conducted user testing at two different stages of project development.
+
+| Testing Stage | Participants | Purpose |
+| --- | --- | --- |
+| Functional Check-off | 3 students from another project team | Evaluate core functionality and identify interaction problems. |
+| Final Show (Dec 7) | Approximately 10 participants | Evaluate the overall interaction experience and final prototype performance. |
+
+The two testing stages allowed us to evaluate the system during development and again after further refinement.
+
+### 5.3 Testing Procedure
+
+Before each demonstration, we briefly introduced the concept of Living Pagoda and explained the meanings of the different lighting patterns.
+
+Participants were then invited to interact with the prototype themselves by:
+
+- Placing figurines into either room.
+- Changing figurines between standing and lying positions.
+- Removing figurines from the rooms.
+- Observing the corresponding lighting responses on the pagoda.
+
+We observed the system's responsiveness, detection stability, and ability to represent different room states independently.
+
+这里放一个用户玩的图片
+
+### 5.4 User Feedback and Observations
+
+The main improvement suggested by participants was the responsiveness of the interaction. In some situations, the system did not immediately recognize changes in the figurines' positions or postures.
+
+This feedback was consistent with the technical challenges we encountered throughout development.
+
+We also observed that the detection system performed most reliably during functional testing in a dark room. Under the less controlled lighting conditions of the final exhibition, recognition was less consistent.
+
+| Finding | Implication |
+| --- | --- |
+| Delayed lighting responses | Detection responsiveness needs improvement. |
+| Inconsistent recognition under different lighting conditions | The current HSV-based approach is sensitive to environmental changes. |
+| More reliable detection in a dark room | Controlled lighting and reduced visual interference benefit the current prototype. |
+
+### 5.5 Iteration and Future Improvements
+
+Based on our development tests, we refined the detection thresholds and introduced state-confirmation mechanisms to reduce unwanted lighting changes caused by temporary detection errors.
+
+However, the final user testing revealed that recognition stability and responsiveness remained the main limitations of the prototype.
+
+For future development, we would focus on:
+
+- Developing a more robust presence and posture detection model.
+- Reducing sensitivity to environmental lighting.
+- Improving response time while maintaining stable lighting behavior.
+- Testing the system in real household environments.
+
+The testing process helped us understand that a successful ambient interaction depends not only on whether the system works, but also on whether its responses are timely, reliable, and predictable.
+
+### 5.6 Video Demonstration
+
+We recorded videos to document the functionality and interaction process of Living Pagoda.
+
+这里放视频
